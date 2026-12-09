@@ -18,6 +18,8 @@ def require_guild():
 def meta(category, usage, details, permissions='None', examples=None):
     return {'category': category, 'usage': usage, 'examples': examples or [f';{usage.split()[0]}'], 'permissions': permissions, 'details': details}
 
-async def send(ctx, message=None, *, embed_obj=None, ephemeral=False):
+async def send(ctx, message=None, *, embed_obj=None, ephemeral=None):
     if embed_obj is None: embed_obj = ok(message or '')
+    if ephemeral is None:
+        ephemeral = ctx.interaction is not None
     await ctx.send(embed=embed_obj, ephemeral=ephemeral)
